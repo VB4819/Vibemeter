@@ -18,7 +18,7 @@ interface EmployeeSatisfactionGaugeProps {
 export default function EmployeeSatisfactionGauge({
   title = "Employee Satisfaction",
   subtitle = "Employees who need most attention",
-  percentage,
+  percentage = 85,
   change,
   period,
   className = "", // Add className prop for custom styling
@@ -26,8 +26,9 @@ export default function EmployeeSatisfactionGauge({
   const [animatedAngle, setAnimatedAngle] = useState(-90);
   const [animatedRatio, setAnimatedRatio] = useState(0);
 
-  const ratio = 0.85;
-  const targetNeedleAngle = 63;
+  const boundedPercentage = Math.min(Math.max(percentage, 0), 100);
+  const ratio = boundedPercentage / 100;
+  const targetNeedleAngle = -90 + 180 * ratio;
 
   const animationRef = useRef<number | null>(null);
 
@@ -172,7 +173,7 @@ export default function EmployeeSatisfactionGauge({
 
         {/* Animated percentage display */}
         <div className="text-2xl font-bold mt-2 text-center">
-          {Math.round(85)}%
+          {Math.round(boundedPercentage)}%
         </div>
 
         <div className={`mt-1 text-sm text-center ${changeColor}`}>

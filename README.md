@@ -1,174 +1,84 @@
-# VibeMeter - Employee Engagement Platform
+# VibeMeter
 
-A comprehensive employee engagement and analytics platform built with React, FastAPI, and Groq AI integration.
+VibeMeter is an employee engagement dashboard with a React/TypeScript frontend
+and a FastAPI backend. The backend uses PostgreSQL, Groq, and Gemini.
 
-## 🚀 Features
+## Requirements
 
-- **Employee Dashboard**: Personalized dashboards with metrics, contact details, and engagement scores
-- **AI-Powered Chat**: Groq/Llama3 integration for intelligent employee assistance
-- **Analytics & Metrics**: Real-time employee performance, engagement, and wellbeing tracking
-- **Risk Categorization**: Automatic categorization of employees based on engagement levels
-- **Award System**: Recognition and achievement tracking
-- **Meeting Management**: Upcoming meetings and scheduling integration
+- Python 3.10 or newer
+- Node.js 20 or newer
+- pnpm 10 (the frontend's `package.json` pins the package manager version)
+- Docker Compose, for the PostgreSQL and Redis services
+- Groq and Gemini API keys for the AI-backed features
 
-## 🏗️ Project Structure
-
-```
-vibemeter/
-├── vibemeter-frontend-2025-main/    # React + TypeScript frontend
-│   ├── src/
-│   │   ├── components/              # Reusable UI components
-│   │   ├── pages/                   # Application pages
-│   │   ├── services/                # API services
-│   │   ├── hooks/                   # Custom React hooks
-│   │   └── store/                   # Redux store
-│   └── package.json
-├── vibemeter-backend-2025-main/     # FastAPI backend
-│   ├── app/
-│   │   ├── api/                     # API endpoints
-│   │   ├── ml/                      # ML models and AI integration
-│   │   ├── models/                  # Data models
-│   │   └── utils/                   # Utility functions
-│   ├── requirements.txt
-│   └── simple_groq_server.py        # Main server file
-└── README.md
-```
-
-## 🛠️ Technology Stack
-
-### Frontend
-- **React 18** with TypeScript
-- **Vite** for fast development
-- **Tailwind CSS** for styling
-- **Redux Toolkit** for state management
-- **React Router** for navigation
-- **Lucide React** for icons
+## Quick start
 
 ### Backend
-- **FastAPI** for API development
-- **Python 3.9+**
-- **Groq AI** for chat functionality
-- **SQLite** for data storage
-- **Uvicorn** as ASGI server
 
-## 🚀 Getting Started
+1. Copy `vibemeter-backend-2025-main/vibemeter-backend-2025-main/.env.example`
+   to `.env` in that backend directory.
+2. Set `SECRET_KEY`, `GROQ_API_KEY`, and `GEMINI_API_KEY` in `.env`. Configure
+   the SMTP values too if you want to use email verification. Never commit the
+   resulting `.env` file.
+3. From the backend directory, start the services:
 
-### Prerequisites
-- Node.js 18+ and pnpm
-- Python 3.9+
-- Git
+   ```console
+   docker compose up --build
+   ```
 
-### Frontend Setup
+The API is available at `http://localhost:8000`; its OpenAPI docs are at
+`http://localhost:8000/docs`. Docker Compose starts PostgreSQL and Redis for
+local development.
 
-```bash
-cd vibemeter-frontend-2025-main/vibemeter-frontend-2025-main
-pnpm install
-cp .env.example .env  # Configure environment variables
-pnpm dev
+To run the backend outside Docker, start the database services with
+`docker compose up -d db redis`, create and activate a Python virtual
+environment, install `requirements.txt`, and run:
+
+```console
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The frontend will be available at `http://localhost:5173`
+### Frontend
 
-### Backend Setup
+1. Copy
+   `vibemeter-frontend-2025-main/vibemeter-frontend-2025-main/.env.template`
+   to `.env` in that frontend directory. The template points at the local API.
+2. From the frontend directory, run:
 
-```bash
-cd vibemeter-backend-2025-main/vibemeter-backend-2025-main
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-source .venv/bin/activate
+   ```console
+   pnpm install --frozen-lockfile
+   pnpm dev
+   ```
 
-pip install -r requirements.txt
-cp .env.example .env  # Configure environment variables
-python simple_groq_server.py
+The frontend is available at `http://localhost:5173`.
+
+## Development checks
+
+Run the frontend checks from its directory:
+
+```console
+pnpm run lint
+pnpm run build
 ```
 
-The backend will be available at `http://localhost:8003`
+Run the backend linter from its directory with the dependencies installed:
 
-### Environment Variables
-
-#### Frontend (.env)
-```
-VITE_BACKEND_URL=http://localhost:8003
+```console
+make lint
 ```
 
-#### Backend (.env)
-```
-GROQ_API_KEY=your_groq_api_key_here
-DATABASE_URL=sqlite:///./vibemeter.db
-```
+There are no automated test suites configured in the frontend or backend yet.
 
-## 📱 Key Features
+## Repository layout
 
-### Dashboard
-- Employee profile with contact details
-- Performance metrics and engagement scores
-- Award and recognition tracking
-- Upcoming meetings and calendar integration
+- `vibemeter-frontend-2025-main/vibemeter-frontend-2025-main/` - React,
+  TypeScript, and Vite application.
+- `vibemeter-backend-2025-main/vibemeter-backend-2025-main/` - FastAPI
+  application, data, and Docker Compose configuration.
 
-### Employee Management
-- Complete employee directory
-- Risk categorization (High/Medium/Low)
-- Performance analytics
-- Engagement tracking
+## License
 
-### AI Chat Assistant
-- Groq/Llama3 powered conversational AI
-- Employee-specific insights
-- Real-time chat interface
-- Contextual responses
-
-### Analytics
-- Real-time dashboard statistics
-- Employee engagement trends
-- Performance metrics
-- Attendance tracking
-
-## 🔧 Development
-
-### Running Tests
-```bash
-# Frontend
-cd vibemeter-frontend-2025-main/vibemeter-frontend-2025-main
-pnpm test
-
-# Backend
-cd vibemeter-backend-2025-main/vibemeter-backend-2025-main
-python -m pytest
-```
-
-### Building for Production
-```bash
-# Frontend
-pnpm build
-
-# Backend
-# The FastAPI app can be deployed using Docker or traditional hosting
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Groq AI for the powerful language model integration
-- React and FastAPI communities for excellent documentation
-- All contributors who helped build this platform
-
-## 📞 Support
-
-For support, email support@vibemeter.com or join our Slack channel.
-
----
-
-**Built with ❤️ by the VibeMeter Team**
+The upstream README says the project is MIT-licensed, but the upstream
+repository did not include a `LICENSE` file. This fork does not claim a license;
+please confirm licensing with the upstream maintainers before redistributing
+the code.

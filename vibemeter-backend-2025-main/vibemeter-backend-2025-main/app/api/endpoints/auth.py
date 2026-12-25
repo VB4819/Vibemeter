@@ -16,6 +16,9 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is required. Configure it in the backend .env file.")
+
 router = APIRouter()
 
 
@@ -94,6 +97,8 @@ def verify_email(token: str, db: Session = Depends(get_db)):
 
         return {"message": "Email verified successfully"}
 
+    except HTTPException:
+        raise
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=400, detail="Verification link expired")
     except jwt.InvalidTokenError:
@@ -146,5 +151,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
             content={"access_token": access_token, "token_type": "bearer"},
             status_code=200,
         )
+    except HTTPException:
+        raise
     except Exception:
         raise HTTPException(status_code=500, detail="Error during login")
